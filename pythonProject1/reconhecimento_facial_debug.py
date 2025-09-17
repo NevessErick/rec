@@ -1,5 +1,6 @@
 import cv2
 import face_recognition
+from drawing_utils import draw_face_label
 
 
 try:
@@ -58,9 +59,7 @@ try:
                     nome = nomes_conhecidos[primeiro_match]
 
                 # Desenhar um retângulo ao redor do rosto e adicionar o nome
-                cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
-                cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0, 255), cv2.FILLED)
-                cv2.putText(frame, nome, (left + 6, bottom - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+                draw_face_label(frame, (top, right, bottom, left), nome)
 
             # Exibir o frame com as detecções
             cv2.imshow('Video', frame)
